@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Masonry Recipes | Premium Food Blog</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #222222;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    /* sticky header */
+    header {
+      position: sticky;
+      top: 0;
+      background: #FFFFFF;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      height: 80px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #62A403;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #222;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #62A403;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-actions i {
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #333;
+      transition: color 0.3s;
+    }
+
+    .header-actions i:hover {
+      color: #62A403;
+    }
+
+    .recipe-btn {
+      background: #62A403;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .recipe-btn:hover {
+      background: #457500;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 700px;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero-label {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #62A403;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #457500;
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: #222;
+      transform: translateY(-3px);
+    }
+
+    /* Stats Section */
+    .stats {
+      background: #F8F8F8;
+      padding: 70px 0;
+    }
+
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 16px;
+      flex: 1;
+      min-width: 180px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #62A403;
+    }
+
+    /* Categories */
+    .section-padding {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      font-weight: 700;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 35px;
+    }
+
+    .category-card {
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .category-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      transition: transform 0.3s ease, border 0.3s;
+      border: 3px solid transparent;
+    }
+
+    .category-card:hover .category-img {
+      transform: scale(1.05);
+      border-color: #62A403;
+    }
+
+    /* Featured Recipes */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .recipe-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .recipe-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .recipe-info {
+      padding: 20px;
+    }
+
+    .category-badge {
+      display: inline-block;
+      background: #F5F7F4;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #62A403;
+      margin-bottom: 12px;
+    }
+
+    .view-recipe {
+      display: inline-block;
+      margin-top: 15px;
+      color: #62A403;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Masonry Blog (CSS columns) */
+    .masonry-grid {
+      column-count: 3;
+      column-gap: 30px;
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 30px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .masonry-item:hover {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .masonry-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .masonry-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .masonry-content {
+      padding: 20px;
+    }
+
+    .masonry-category {
+      color: #62A403;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* Trending Carousel */
+    .trending-carousel {
+      position: relative;
+      overflow: hidden;
+      padding: 0 40px;
+    }
+
+    .trending-wrapper {
+      overflow: hidden;
+    }
+
+    .trending-slider {
+      display: flex;
+      gap: 25px;
+      transition: transform 0.4s ease;
+    }
+
+    .trend-card {
+      min-width: 300px;
+      flex-shrink: 0;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .btn-left { left: 0; }
+    .btn-right { right: 0; }
+
+    /* Weekly Special */
+    .weekly-special {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      padding: 100px 20px;
+      color: white;
+    }
+
+    /* About Author */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .chef-img {
+      width: 100%;
+      border-radius: 30px;
+      object-fit: cover;
+      height: 450px;
+    }
+
+    .social-icons a {
+      color: #555;
+      font-size: 1.4rem;
+      margin-right: 15px;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover { color: #62A403; }
+
+    /* Newsletter */
+    .newsletter {
+      background: #62A403;
+      text-align: center;
+      padding: 70px 20px;
+      color: white;
+    }
+
+    .newsletter form {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .newsletter input {
+      padding: 15px 25px;
+      border-radius: 60px;
+      border: none;
+      width: 320px;
+      font-size: 1rem;
+    }
+
+    .newsletter button {
+      background: #222;
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      border-radius: 60px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Instagram */
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+    .insta-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .insta-item {
+      overflow: hidden;
+    }
+    .insta-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Footer */
+    footer {
+      background: #F5F7F4;
+      padding: 60px 0 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 40px;
+    }
+    .footer-col p {
+      color: #555;
+      margin: 15px 0;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid #ddd;
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .container { padding: 0 20px; }
+      .featured-grid { gap: 25px; }
+    }
+    @media (max-width: 992px) {
+      .nav-links { gap: 20px; }
+      .featured-grid { grid-template-columns: repeat(2,1fr); }
+      .masonry-grid { column-count: 2; }
+      .footer-grid { grid-template-columns: repeat(2,1fr); }
+      .insta-grid { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 40px;
+        transition: left 0.3s;
+        gap: 30px;
+        z-index: 999;
+      }
+      .nav-links.active { left: 0; }
+      .hamburger { display: block; }
+      .hero h1 { font-size: 2.5rem; }
+      .stats-grid { flex-direction: column; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .masonry-grid { column-count: 1; }
+      .about-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .insta-grid { grid-template-columns: repeat(2,1fr); }
+      .trend-card { min-width: 260px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .hero { height: 500px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">Masonry Recipes</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Recipes</a></li>
+      <li><a href="#">Categories</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="header-actions">
+      <i class="fas fa-search" id="searchIcon"></i>
+      <a href="#" class="recipe-btn">+ Recipe</a>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero - food photography -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-label">WELCOME TO MASONRY RECIPES</div>
+      <h1>Discover Delicious Recipes<br>For Every Occasion</h1>
+      <p>Explore thousands of recipes, cooking guides, and food stories from around the world.</p>
+      <div class="btn-group">
+        <a href="#" class="btn-primary">Browse Recipes</a>
+        <a href="#" class="btn-secondary">Latest Articles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div class="stat-card"><div class="stat-number">500+</div><div>Recipes Published</div></div>
+      <div class="stat-card"><div class="stat-number">30+</div><div>Food Categories</div></div>
+      <div class="stat-card"><div class="stat-number">50K+</div><div>Monthly Readers</div></div>
+      <div class="stat-card"><div class="stat-number">10+</div><div>Years Experience</div></div>
+    </div>
+  </section>
+
+  <!-- Categories with food images -->
+  <section class="section-padding">
+    <div class="container">
+      <h2 class="section-title">Explore Categories</h2>
+      <div class="categories-grid">
+        <div class="category-card"><img class="category-img" src="https://images.pexels.com/photos/1640773/pexels-photo-1640773.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Breakfast"><h3>Breakfast</h3><p>24 recipes</p></div>
+        <div class="category-card"><img class="category-img" src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Lunch"><h3>Lunch</h3><p>32 recipes</p></div>
+        <div class="category-card"><img class="category-img" src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Dinner"><h3>Dinner</h3><p>41 recipes</p></div>
+        <div class="category-card"><img class="category-img" src="https://images.pexels.com/photos/1326946/pexels-photo-1326946.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Desserts"><h3>Desserts</h3><p>18 recipes</p></div>
+        <div class="category-card"><img class="category-img" src="https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Healthy"><h3>Healthy</h3><p>27 recipes</p></div>
+        <div class="category-card"><img class="category-img" src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Drinks"><h3>Drinks</h3><p>15 recipes</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Recipes - food images -->
+  <section class="section-padding" style="background:#F8F8F8">
+    <div class="container">
+      <h2 class="section-title">Featured Recipes</h2>
+      <div class="featured-grid">
+        <div class="recipe-card"><img class="recipe-img" src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Pasta"><div class="recipe-info"><span class="category-badge">ITALIAN</span><h3>Classic Carbonara</h3><p>by Chef Marco · 15 min read</p><p>Creamy roman pasta with crispy guanciale.</p><a href="#" class="view-recipe">View Recipe →</a></div></div>
+        <div class="recipe-card"><img class="recipe-img" src="https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Bowl"><div class="recipe-info"><span class="category-badge">HEALTHY</span><h3>Quinoa Power Bowl</h3><p>by Emma Green · 10 min read</p><p>Vegan & gluten free superfood bowl.</p><a href="#" class="view-recipe">View Recipe →</a></div></div>
+        <div class="recipe-card"><img class="recipe-img" src="https://images.pexels.com/photos/1326946/pexels-photo-1326946.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Cake"><div class="recipe-info"><span class="category-badge">DESSERTS</span><h3>Triple Chocolate Cake</h3><p>by Lily Rose · 20 min read</p><p>Decadent layers, rich ganache.</p><a href="#" class="view-recipe">View Recipe →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASONRY BLOG SECTION - all food images -->
+  <section class="section-padding">
+    <div class="container">
+      <h2 class="section-title">Latest Food Stories</h2>
+      <div class="masonry-grid">
+        <div class="masonry-item"><img src="https://images.pexels.com/photos/1640773/pexels-photo-1640773.jpeg?auto=compress&cs=tinysrgb&w=600&h=700&fit=crop" alt="Pancakes"><div class="masonry-content"><span class="masonry-category">BREAKFAST</span><h3>Fluffy Japanese Pancakes</h3><p>Ultra thick and airy, a weekend delight.</p><div>by Sarah Kim · April 12, 2026</div></div></div>
+        <div class="masonry-item"><img src="https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Tomato Soup"><div class="masonry-content"><span class="masonry-category">SOUPS</span><h3>Roasted Tomato Basil Soup</h3><p>Perfect comfort food with grilled cheese.</p><div>by James Lee · April 10, 2026</div></div></div>
+        <div class="masonry-item"><img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop" alt="Pasta"><div class="masonry-content"><span class="masonry-category">DINNER</span><h3>Lemon Garlic Pasta</h3><p>Fresh herbs and zesty brightness.</p><div>by Nina Patel · April 8, 2026</div></div></div>
+        <div class="masonry-item"><img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Pizza"><div class="masonry-content"><span class="masonry-category">PIZZA</span><h3>Artisan Sourdough Pizza</h3><p>Wood-fired style at home.</p><div>by Luca Bianchi · April 5, 2026</div></div></div>
+        <div class="masonry-item"><img src="https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=600&h=650&fit=crop" alt="Buddha Bowl"><div class="masonry-content"><span class="masonry-category">VEGAN</span><h3>Rainbow Buddha Bowl</h3><p>Turmeric tahini, crunchy chickpeas.</p><div>by Zoe Williams · April 2, 2026</div></div></div>
+        <div class="masonry-item"><img src="https://images.pexels.com/photos/1326946/pexels-photo-1326946.jpeg?auto=compress&cs=tinysrgb&w=600&h=550&fit=crop" alt="Tart"><div class="masonry-content"><span class="masonry-category">DESSERT</span><h3>Lemon Meringue Tart</h3><p>Zesty and silky smooth.</p><div>by Emma Claire · March 30, 2026</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Recipes Carousel - all food imagery -->
+  <section class="section-padding" style="background:#F8F8F8">
+    <div class="container">
+      <h2 class="section-title">Trending Recipes</h2>
+      <div class="trending-carousel">
+        <button class="carousel-btn btn-left" id="prevTrend"><i class="fas fa-chevron-left"></i></button>
+        <div class="trending-wrapper">
+          <div class="trending-slider" id="trendSlider">
+            <div class="trend-card"><img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop" style="width:100%;height:180px;object-fit:cover" alt="Ramen"><div class="recipe-info"><div><i class="fas fa-star" style="color:#f5b042;"></i> 4.9</div><p>⏱️ 25min | 🥘 Easy | 🔥 420 cal</p><h4>Spicy Miso Ramen</h4><a href="#" class="view-recipe">Cook Now →</a></div></div>
+            <div class="trend-card"><img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop" style="width:100%;height:180px;object-fit:cover" alt="Chicken"><div class="recipe-info"><div><i class="fas fa-star" style="color:#f5b042;"></i> 4.8</div><p>⏱️ 40min | 🥘 Medium | 🔥 580 cal</p><h4>Honey Garlic Chicken</h4><a href="#" class="view-recipe">Cook Now →</a></div></div>
+            <div class="trend-card"><img src="https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop" style="width:100%;height:180px;object-fit:cover" alt="Lasagna"><div class="recipe-info"><div><i class="fas fa-star" style="color:#f5b042;"></i> 4.9</div><p>⏱️ 60min | 🥘 Hard | 🔥 340 cal</p><h4>Low-Carb Zucchini Lasagna</h4><a href="#" class="view-recipe">Cook Now →</a></div></div>
+            <div class="trend-card"><img src="https://images.pexels.com/photos/1640773/pexels-photo-1640773.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop" style="width:100%;height:180px;object-fit:cover" alt="Smoothie"><div class="recipe-info"><div><i class="fas fa-star" style="color:#f5b042;"></i> 4.7</div><p>⏱️ 15min | 🥘 Easy | 🔥 210 cal</p><h3>Berry Smoothie Bowl</h3><a href="#" class="view-recipe">Cook Now →</a></div></div>
+            <div class="trend-card"><img src="https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop" style="width:100%;height:180px;object-fit:cover" alt="Risotto"><div class="recipe-info"><div><i class="fas fa-star" style="color:#f5b042;"></i> 4.8</div><p>⏱️ 35min | 🥘 Medium | 🔥 490 cal</p><h3>Creamy Mushroom Risotto</h3><a href="#" class="view-recipe">Cook Now →</a></div></div>
+          </div>
+        </div>
+        <button class="carousel-btn btn-right" id="nextTrend"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly Special Banner - food background -->
+  <section class="weekly-special">
+    <div><span style="background:#62A403; padding:6px 18px; border-radius:30px;">Recipe Of The Week</span></div>
+    <h2 style="font-size:3rem; margin:20px 0;">Creamy Garlic Pasta</h2>
+    <a href="#" class="btn-primary" style="background:white; color:#222;">Read Recipe →</a>
+  </section>
+
+  <!-- About Author - chef cooking image -->
+  <section class="section-padding">
+    <div class="container about-grid">
+      <img class="chef-img" src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="Chef Elena cooking">
+      <div><h2>Meet The Food Lover</h2><p style="margin:20px 0; color:#555;">Elena Rossi, founder of Masonry Recipes, believes that cooking is a celebration of life. With 10+ years of culinary storytelling, she curates vibrant and nourishing dishes from around the globe.</p><div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div><a href="#" class="recipe-btn" style="margin-top:25px; display:inline-block;">Read My Story</a></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container"><h2>Get Weekly Recipes Delivered To Your Inbox</h2><form id="newsletterForm"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe →</button></form></div>
+  </section>
+
+  <!-- Instagram Gallery - food & recipe photos -->
+  <section>
+    <div class="insta-grid">
+      <div class="insta-item"><img src="https://images.pexels.com/photos/1640773/pexels-photo-1640773.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="food"></div>
+      <div class="insta-item"><img src="https://images.pexels.com/photos/1326946/pexels-photo-1326946.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="dessert"></div>
+      <div class="insta-item"><img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="pizza"></div>
+      <div class="insta-item"><img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="pasta"></div>
+      <div class="insta-item"><img src="https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="soup"></div>
+      <div class="insta-item"><img src="https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="bowl"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><h3>Masonry Recipes</h3><p>Bringing fresh & delicious recipes to your kitchen. Food with soul.</p></div>
+      <div class="footer-col"><h4>Categories</h4><p>Breakfast · Lunch · Dinner · Desserts · Vegan · Drinks</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><p>About · Contact · Privacy Policy · Terms of Use</p></div>
+      <div class="footer-col"><h4>Subscribe</h4><input type="email" placeholder="Your email" style="padding:10px; width:100%; border-radius:40px; border:1px solid #ccc;"><button style="margin-top:10px; background:#62A403; color:white; border:none; padding:8px 16px; border-radius:40px;">Join</button></div>
+    </div>
+    <div class="footer-bottom">© 2026 Masonry Recipes. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // mobile hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('active'));
+  });
+
+  // search alert
+  document.getElementById('searchIcon').addEventListener('click', () => alert('🔍 Search delicious recipes...'));
+
+  // newsletter alert
+  document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you! Weekly recipes coming soon.');
+    e.target.reset();
+  });
+
+  // Trending Carousel Logic
+  const slider = document.getElementById('trendSlider');
+  const prevBtn = document.getElementById('prevTrend');
+  const nextBtn = document.getElementById('nextTrend');
+  let currentIndex = 0;
+  let cardWidth = 0;
+  let visibleCards = 3;
+  let totalCards = 0;
+
+  function updateCarousel() {
+    if (!slider) return;
+    const container = document.querySelector('.trending-wrapper');
+    const cards = document.querySelectorAll('.trend-card');
+    totalCards = cards.length;
+    if (container) {
+      const containerWidth = container.clientWidth;
+      if (window.innerWidth >= 992) visibleCards = 3;
+      else if (window.innerWidth >= 768) visibleCards = 2;
+      else visibleCards = 1;
+      cardWidth = cards[0] ? cards[0].offsetWidth + 25 : 325;
+      const maxIndex = Math.max(0, totalCards - visibleCards);
+      if (currentIndex > maxIndex) currentIndex = maxIndex;
+      const translate = - (currentIndex * cardWidth);
+      slider.style.transform = `translateX(${translate}px)`;
+    }
+  }
+
+  function nextSlide() {
+    const maxIndex = Math.max(0, totalCards - visibleCards);
+    if (currentIndex < maxIndex) currentIndex++;
+    updateCarousel();
+  }
+  function prevSlide() {
+    if (currentIndex > 0) currentIndex--;
+    updateCarousel();
+  }
+  if (prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+    window.addEventListener('resize', () => {
+      currentIndex = 0;
+      updateCarousel();
+    });
+    setTimeout(updateCarousel, 50);
+    updateCarousel();
+  }
+</script>
+</body>
+</html>
